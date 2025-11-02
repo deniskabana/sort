@@ -8,7 +8,7 @@
 export default async function AsyncNumberSort(arr) {
   /** @type number[] */
   const safeArr = Array.from(arr);
-  if (!Array.isArray(safeArr)) throw new Error(TypeError);
+  if (!Array.isArray(safeArr)) throw new TypeError('Expected array-like input');
 
   /** @type K[] */
   const result = [];

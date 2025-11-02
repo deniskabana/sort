@@ -8,16 +8,18 @@
 export default function StalinNumberSort(arr) {
   /** @type number[] */
   const safeArr = Array.from(arr);
-  if (!Array.isArray(safeArr)) throw new Error(TypeError);
+  if (!Array.isArray(safeArr)) throw new TypeError('Expected array-like input');
 
   /** @type K[] */
-  const result = safeArr
-    .map((value, index) => {
-      if (index === 0) return value
-      if (value < safeArr[index - 1]) return undefined
-      return value
-    })
-    .filter((t) => typeof t !== "undefined");
+  const result = [];
+  let max = -Infinity;
+    
+  for (const value of safeArr) {
+    if (value >= max) {
+      result.push(value);
+      max = value;
+    }
+  }
 
   return result;
 }

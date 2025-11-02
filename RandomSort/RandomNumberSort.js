@@ -8,25 +8,26 @@
 export default function RandomNumberSort(arr) {
   /** @type number[] */
   const safeArr = Array.from(arr);
-  if (!Array.isArray(safeArr)) throw new Error(TypeError);
+  if (!Array.isArray(safeArr)) throw new TypeError('Expected array-like input');
 
   /** @param {number[]} arrToCheck Array to check */
   function isInOrder(arrToCheck) {
     let accumulator = -Infinity;
     for (const value of arrToCheck) {
-      if (value >= accumulator) continue;
+      if (value >= accumulator) {
+        accumulator = value;
+        continue;
+      }
       return false;
     }
     return true;
   }
 
-  /** @type K[] */
-  const result = [...safeArr];
-  while (!isInOrder(result)) {
+  while (!isInOrder(safeArr)) {
     /** @type [K] */
-    const deletedValue = result.splice(Math.floor(Math.random() * result.length), 1);
-    result.unshift(deletedValue);
+    const deletedValue = safeArr.splice(Math.floor(Math.random() * safeArr.length), 1);
+    safeArr.unshift(deletedValue[0]);
   }
 
-  return result;
+  return safeArr;
 }

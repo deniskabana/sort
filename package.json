@@ -1,6 +1,7 @@
 {
   "name": "javascript-sort",
   "version": "1.0.0",
+  "type": "module",
   "description": "Most effective and perfect JavaScript sorting algorithms.",
   "main": "index.js",
   "scripts": {
