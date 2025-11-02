@@ -1,11 +1,17 @@
 {
   "name": "javascript-sort",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "description": "Most effective and perfect JavaScript sorting algorithms.",
   "main": "index.js",
   "scripts": {
-    "test": "npm run test"
+    "test:async": "node ./AsyncSort/AsyncNumberSort.test.js",
+    "test:stalin": "node ./StalinSort/StalinNumberSort.test.js",
+    "test:random": "node ./RandomSort/RandomNumberSort.test.js",
+    "test": "npm run test:async && npm run test:stalin && npm run test:random"
   },
   "keywords": [
     "sort",
