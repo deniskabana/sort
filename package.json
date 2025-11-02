@@ -1,0 +1,24 @@
+{
+  "name": "javascript-sort",
+  "version": "1.0.0",
+  "description": "Most effective and perfect JavaScript sorting algorithms.",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test"
+  },
+  "keywords": [
+    "sort",
+    "array",
+    "number",
+    "javascript",
+    "typescript",
+    "js",
+    "ts",
+    "sorting",
+    "algorithm",
+    "open",
+    "source"
+  ],
+  "author": "",
+  "license": "ISC"
+}
